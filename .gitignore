@@ -18,3 +18,5 @@ __pycache__/
 # OS Files
 .DS_Store
 Thumbs.db
+
+memory.json
