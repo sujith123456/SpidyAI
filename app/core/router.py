@@ -1,37 +1,30 @@
+from app.intent.classifier import classify
+
 from app.skills.apps import open_app
-from app.config.apps import APPS
-from app.brain.gemini import ask_gemini
 from app.memory.memory import remember, recall
+from app.brain.gemini import ask_gemini
 
 
 def process_command(command):
 
-    command = command.lower().strip()
+    result = classify(command)
 
-    # ---------- OPEN APPS ----------
-    for app_name in APPS:
+    intent = result["intent"]
 
-        if "open" in command and app_name in command:
+    if intent == "OPEN_APP":
+        return open_app(result["app"])
 
-            return open_app(app_name)
+    elif intent == "STORE_MEMORY":
+        return remember(
+            result["key"],
+            result["value"]
+        )
 
-    # ---------- REMEMBER ----------
-    if command.startswith("remember my"):
+    elif intent == "RECALL_MEMORY":
+        return recall(result["key"])
 
-        text = command.replace("remember my", "").strip()
+    elif intent == "EXIT":
+        return "Goodbye Partner."
 
-        if " is " in text:
-
-            key, value = text.split(" is ", 1)
-
-            return remember(key.strip(), value.strip())
-
-    # ---------- RECALL ----------
-    if command.startswith("what is my"):
-
-        key = command.replace("what is my", "").strip()
-
-        return recall(key)
-
-    # ---------- AI ----------
-    return ask_gemini(command)
+    else:
+        return ask_gemini(command)

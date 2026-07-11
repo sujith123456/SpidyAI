@@ -7,14 +7,20 @@ class Spidy:
 
     def run(self):
 
-        speak("Hello! I am Spidy. How can I help you?")
+        speak("Hello Partner! Spidy is online.")
 
-        text = listen()
+        while True:
 
-        if not text:
-            speak("Sorry, I couldn't hear you.")
-            return
+            text = listen()
 
-        answer = process_command(text)
+            if not text:
+                continue
 
-        speak(answer)
+            
+
+            answer = process_command(text)
+            speak(answer)
+            if answer == "Goodbye Partner.":
+                 break
+
+            
