@@ -1,9 +1,17 @@
-from app.intent.detector import detect_intent
+from app.intent.detector import detect
 
-print(detect_intent("Open Chrome"))
+tests = [
+    "Open Chrome",
+    "Remember my favorite language is Python",
+    "What is my favorite language",
+    "What time is it",
+    "Time now",
+    "Exit",
+    "Bye",
+    "Tell me a joke",
+]
 
-print(detect_intent("Remember my favorite language is Python"))
-
-print(detect_intent("What is my favorite language"))
-
-print(detect_intent("Tell me a joke"))
+for test in tests:
+    print("-" * 40)
+    print("Input :", test)
+    print("Output:", detect(test))

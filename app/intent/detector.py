@@ -1,7 +1,17 @@
 from app.config.apps import APPS
+from app.intent.patterns import INTENTS
 
 
-def detect_intent(command):
+TIME_PATTERNS = [
+    "what time is it",
+    "what's the time",
+    "what is the time",
+    "tell me the time",
+    "time now",
+    "the time now",
+    "current time"
+]
+def detect(command):
 
     command = command.lower().strip()
 
@@ -37,6 +47,17 @@ def detect_intent(command):
             "intent": "RECALL_MEMORY",
             "key": key
         }
+    if command in ["exit", "quit", "goodbye", "bye"]:
+        return {
+            "intent": "EXIT"
+        }
+    for intent, patterns in INTENTS.items():
+
+        if command in patterns:
+
+            return {
+                "intent": intent
+            }
 
     # Default
     return {
